@@ -1,0 +1,15 @@
+services:
+  primary:
+    build: .
+    container_name: dfs_primary
+    volumes:
+      - ./data:/data
+    command: python dfs_primary.py
+
+  backup:
+    build: .
+    container_name: dfs_backup
+    volumes:
+      - ./backup:/data
+    command: python dfs_backup.py
+
